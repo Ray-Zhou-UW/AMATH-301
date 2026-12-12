@@ -151,13 +151,10 @@ def grad_ms(params, x_data=x_train, y_data=y_train, g=g):
 
 A16 = grad_ms(params).copy()
 
-n=1
+params = init_params(4)
 tau = 0.25
 max_steps = 1000
 tol = 1e-3
-
-loss = np.zeros(max_steps + 1)
-loss[0] = ms_err(params, x_test, y_test)
 
 for k in range(max_steps):
     grad = grad_ms(params)
@@ -167,10 +164,6 @@ for k in range(max_steps):
 
 A17 = params.copy()
 
-a = params[:n]
-m = params[n:(2 * n)]
-b = params[(2 * n):(3 * n)]
-c = params[-1]
 A18 = prediction(0.5, A17)
 
 def ReLU(x):
